@@ -1,0 +1,98 @@
+{
+  "name": "Kuya Kim",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fcc154f7-a62f-440b-86bc-0cf7b5828fc1",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=14.4837&longitude=120.8988&current=temperature_2m,relative_humidity_2m,is_day,rain,weather_code&timezone=Asia%2FSingapore",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4522ac50-4745-4c1c-b71e-9dfa338f8749",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=Magandang Umaga, Allen! ☀️\n\nThis is your personal weather report for today:\n🌤️ Weather in Cavite — {{ $now.setZone('Asia/Manila').toFormat('cccc, LLL d') }}\n🌡️ Temperature: {{ $json.current.temperature_2m }} °C\n💧 Humidity: {{ $json.current.relative_humidity_2m }}%\n🌧️ Rain: {{ $json.current.rain }} mm\n☁️ Condition: {{ ({0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Rain showers',81:'Rain showers',82:'Heavy showers',95:'Thunderstorm'})[$json.current.weather_code] || 'Code ' + $json.current.weather_code }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "254ae18e-ee39-4592-bda8-535fa518a23c",
+      "name": "Discord",
+      "webhookId": "aa96563b-4903-4d86-af0c-0683e616aa0b",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "sfan1dOumnryTnzZ",
+          "name": "Discord Webhook account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3270bdda-1eee-4d7a-8d70-e63ccac3b90d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2f443f1ea626b3bc0e9fe249817efa25998a77c9b51a724647d6dc108a180970"
+  },
+  "nodeGroups": [],
+  "id": "c61LzOPgzwSJCNOI",
+  "tags": []
+}
